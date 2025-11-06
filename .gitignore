@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+.cache
+.keras
+
+# Virtual environments
+.venv/
+venv/
+
+# Rasa models and caches
+models/*.tar.gz
+.rasa/
+
+# Local environment and secrets
+.env
+secrets/
+!secrets/.gitkeep
+leads_log.json
+
+# OS / Editor
+.DS_Store
+.idea/
+.vscode/
+Thumbs.db

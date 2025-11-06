@@ -1,0 +1,1 @@
+Muhammad Ahsan Ayaz is a Software Architect, an author of 3 world-wide published books (the Angular Cookbook, and Mastering Angular Signals), and a Google Developers Expert in AI & Angular. He loves helping the startup ecosystem and product owners bring their ideas to life. And to help make the world a better place using technology.

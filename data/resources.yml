@@ -1,0 +1,58 @@
+iomechs:
+  company_name: "IOMechs"
+  description: "Software consultancy firm"
+  timezone: "CEST"
+  working_hours: "6h per day (~120h per month)"
+  policy:
+    disallowed_industries:
+      - Alcohol
+      - Adult
+      - Dating
+      - Gambling
+      - Usury/Interest
+
+personas:
+  - id: ahsan
+    name: "Muhammad Ahsan"
+    title: "Angular, Frontend & AI expert"
+    specialties: ["Angular", "Frontend", "AI", "Web"]
+    scheduling_link: "https://calendar.app.google/wDRcebGUkWZ5Ztjz8"
+  - id: siraj
+    name: "Siraj Ul Haq"
+    title: "Software Architect (Backend, React Native, Flutter)"
+    specialties: ["Backend", "Architecture", "React Native", "Flutter", "Mobile"]
+    scheduling_link: "https://calendar.app.google/9N1m11tMiWP9VzrPA"
+  - id: yawar
+    name: "Yawar Abbas"
+    title: "Salesforce, PM/BA, Resource/Project Management, Analysis/Design"
+    specialties: ["Salesforce", "PM", "BA", "Resource Management", "Project Management", "Analysis", "Design"]
+    scheduling_link: "https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ2qJYh6GpgFpQRE81G8iEgjSviXlel6-wi143ytp41j3kuWaGCCeLndCRKKKCXJl-Gts3LQRGOG"
+
+rates:
+  currency: "USD"
+  architect_per_hour: 45
+  senior_developer_per_hour: 40
+  developer_per_hour: 30
+  pm_ba_per_hour: 25
+  notes: "Typical rates; final rates can be discussed based on scope and engagement model."
+
+thresholds:
+  company_size:
+    qualified_min: 10
+    nurture_min: 5
+  budget:
+    qualified_monthly_min: 5000
+    qualified_quarterly_min: 20000
+  timeline_months:
+    qualified_max: 3
+    nurture_max: 6
+
+scheduling_links:
+  ahsan: "https://calendar.app.google/wDRcebGUkWZ5Ztjz8"
+  yawar: "https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ2qJYh6GpgFpQRE81G8iEgjSviXlel6-wi143ytp41j3kuWaGCCeLndCRKKKCXJl-Gts3LQRGOG"
+  siraj: "https://calendar.app.google/9N1m11tMiWP9VzrPA"
+
+routing_keywords:
+  ahsan: ["angular", "frontend", "ai", "web"]
+  siraj: ["backend", "architecture", "architect", "react native", "flutter", "mobile"]
+  yawar: ["salesforce", "pm", "project manager", "ba", "business analyst", "resource management", "analysis", "design"]

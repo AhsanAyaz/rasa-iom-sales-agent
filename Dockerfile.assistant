@@ -1,0 +1,18 @@
+FROM --platform=linux/amd64 europe-west3-docker.pkg.dev/rasa-releases/rasa-pro/rasa-pro:3.14.1
+
+# Run as root to install/modify as needed (base image uses /opt/venv)
+USER root
+WORKDIR /app
+
+# Copy the whole assistant (models, domain, data, endpoints, etc.)
+# In Cloud Run there is no bind mount, so the code must be baked into the image.
+COPY . /app
+
+# Cloud Run sets $PORT (default 8080). Make Rasa listen there.
+ENV PORT=8080
+EXPOSE 8080
+
+ENTRYPOINT ["/bin/sh"]
+# Start via start-assistant.sh to allow dynamic endpoints.yml based on ACTIONS_URL
+# Rasa will pick the latest model in ./models by default.
+CMD ["./start-assistant.sh"]

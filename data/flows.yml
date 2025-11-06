@@ -1,0 +1,91 @@
+flows:
+  greeting_entry:
+    description: "Entry when user greets or asks for help; greet then qualify."
+    steps:
+      - action: utter_greet
+      - collect: company_name
+        description: "Company name (share website if available)"
+      - collect: industry
+        description: "Industry check (Alcohol, Adult, Dating, Gambling, Usury/Interest are disallowed)"
+      - collect: use_case
+        description: "What they want to build/solve"
+      - collect: preferred_stack
+        description: "Angular/Frontend/AI, Backend/Architecture/React Native/Flutter, or Salesforce/PM/BA"
+      - collect: company_size
+        description: "Team/company size"
+      - collect: budget
+        description: "Budget (e.g., $5k/mo or $20k/quarter)"
+      - collect: timeline
+        description: "Timeline (weeks or months)"
+      - collect: region
+        description: "Region/timezone (we operate in CEST, 6h/day ~120h/month)"
+      - collect: contact_name
+        description: "Contact person (full name)"
+      - collect: email
+        description: "Email for meeting invite"
+      - action: action_sales_orchestrator
+      - action: utter_sales_result
+      - action: utter_anything_else
+
+  sales_qualification:
+    description: "Qualify a B2B lead for IOMechs, enforce policy, log to Google Sheets, and propose a meeting link."
+    steps:
+      - collect: company_name
+        description: "Company name (share website if available)"
+      - collect: industry
+        description: "Industry check (Alcohol, Adult, Dating, Gambling, Usury/Interest are disallowed)"
+      - collect: use_case
+        description: "What they want to build/solve"
+      - collect: preferred_stack
+        description: "Angular/Frontend/AI, Backend/Architecture/React Native/Flutter, or Salesforce/PM/BA"
+      - collect: company_size
+        description: "Team/company size"
+      - collect: budget
+        description: "Budget (e.g., $5k/mo or $20k/quarter)"
+      - collect: timeline
+        description: "Timeline (weeks or months)"
+      - collect: region
+        description: "Region/timezone (we operate in CEST, 6h/day ~120h/month)"
+      - collect: contact_name
+        description: "Contact person (full name)"
+      - collect: email
+        description: "Email for meeting invite"
+      - action: action_sales_orchestrator
+      - action: utter_sales_result
+      - action: utter_anything_else
+
+  quick_booking:
+    description: "Short path when the user directly asks to book a meeting."
+    steps:
+      - collect: use_case
+        description: "What they want to discuss"
+      - collect: preferred_stack
+        description: "Area of expertise to route to the right person"
+      - collect: contact_name
+        description: "Full name"
+      - collect: email
+        description: "Email for the invite"
+      - collect: company_size
+        description: "Optional size for context"
+      - collect: budget
+        description: "Optional budget for context"
+      - collect: timeline
+        description: "Optional timeline for context"
+      - action: action_sales_orchestrator
+      - action: utter_sales_result
+      - action: utter_anything_else
+
+  compliance_check:
+    description: "Explicit compliance path for industry policy check."
+    steps:
+      - collect: industry
+      - action: action_sales_orchestrator
+      - action: utter_sales_result
+      - action: utter_anything_else
+
+  knowledge_base_query:
+    description: "Answer questions from the knowledge base."
+    steps:
+      - action: action_knowledge_base
+      - action: utter_anything_else
+      - collect: feedback

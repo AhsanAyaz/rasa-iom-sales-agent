@@ -1,0 +1,32 @@
+patterns:
+  greeting_entry:
+    - "hi"
+    - "hello"
+    - "hey"
+    - "hi there"
+    - "hello there"
+    - "can you help"
+    - "can you help me"
+    - "i need help"
+    - "help"
+    - "get started"
+    - "start"
+    - "i want some help"
+
+  quick_booking:
+    - "book a meeting"
+    - "schedule a call"
+    - "book a call"
+    - "talk to sales"
+    - "talk to a human"
+
+  knowledge_base_query:
+    - "who is ahsan"
+    - "who is yawar"
+    - "who is siraj"
+    - "tell me about ahsan"
+    - "tell me about yawar"
+    - "tell me about siraj"
+    - "what is the role of ahsan"
+    - "what is the role of yawar"
+    - "what is the role of siraj"

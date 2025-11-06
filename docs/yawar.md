@@ -1,0 +1,1 @@
+Yawar Abbas is our expert in Salesforce, Project Management (PM), Business Analysis (BA), Resource Management, and general Analysis/Design. He is the go-to person for managing project scopes, gathering requirements, and ensuring resources are allocated effectively.

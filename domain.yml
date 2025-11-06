@@ -1,0 +1,135 @@
+version: "3.1"
+
+actions:
+  - action_sales_orchestrator
+  - action_knowledge_base
+
+slots:
+  # Lead info (LLM-extracted)
+  company_name:
+    type: text
+    mappings:
+      - type: from_llm
+  website:
+    type: text
+    mappings:
+      - type: from_llm
+  industry:
+    type: text
+    mappings:
+      - type: from_llm
+  use_case:
+    type: text
+    mappings:
+      - type: from_llm
+  preferred_stack:
+    type: text
+    mappings:
+      - type: from_llm
+  company_size:
+    type: text
+    mappings:
+      - type: from_llm
+  budget:
+    type: text
+    mappings:
+      - type: from_llm
+  timeline:
+    type: text
+    mappings:
+      - type: from_llm
+  region:
+    type: text
+    mappings:
+      - type: from_llm
+  contact_name:
+    type: text
+    mappings:
+      - type: from_llm
+  email:
+    type: text
+    mappings:
+      - type: from_llm
+  phone:
+    type: text
+    mappings:
+      - type: from_llm
+
+  # Derived / controlled
+  disallowed_industry:
+    type: bool
+    influence_conversation: false
+    mappings:
+      - type: controlled
+  lead_status:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: controlled
+  suggested_persona:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: controlled
+  meeting_link:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: controlled
+  cta_message:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: controlled
+  feedback:
+    type: text
+    influence_conversation: false
+    mappings: []
+
+responses:
+  # Entry / greeting
+  utter_greet:
+    - text: |
+        Hi there! How can I help you today?
+        Try: “Get a project estimate”, “Book a meeting”, “What services do you offer?”, or “Can you build an AI assistant?”
+
+  # Collection prompts
+  utter_ask_company_name:
+    - text: "What is your company name? (Share your website too if available)"
+  utter_ask_industry:
+    - text: "Which industry are you in? (Note: we do not work with Alcohol, Adult, Dating, Gambling, or Usury/Interest industries.)"
+  utter_ask_use_case:
+    - text: "What do you want to build or solve with IOMechs? (e.g., AI assistant, web/mobile app, integrations)"
+  utter_ask_company_size:
+    - text: "How many people are in your company or team?"
+  utter_ask_budget:
+    - text: "What budget range are you targeting? (e.g., $30k, $5k/mo, or $20k/quarter)"
+  utter_ask_timeline:
+    - text: "What is your preferred timeline? (e.g., 4–6 weeks, 3 months)"
+  utter_ask_region:
+    - text: "Which region/timezone are you in? (We operate in CEST, 6h/day ~120h/month)"
+  utter_ask_preferred_stack:
+    - text: "Any preferred tech stack or focus area? (Angular/Frontend/AI, Backend/Architecture/RN/Flutter, Salesforce/PM/BA)"
+  utter_ask_contact_name:
+    - text: "Who should we contact? (Full name)"
+  utter_ask_email:
+    - text: "What is the best email for the meeting invite?"
+  utter_ask_phone:
+    - text: "Phone number (optional):"
+
+  # Result / CTA
+  utter_sales_result:
+    - text: "{cta_message}"
+
+  # Closing prompt
+  utter_anything_else:
+    - text: "Anything else I can help with? You can say “start over”, share another use case, or say “book a meeting”."
+
+  utter_ask_feedback:
+    - text: ""
+
+  # Silence trailing prompts
+  utter_can_do_something_else:
+    - text: ""
+  utter_ask_rephrase:
+    - text: "Could you rephrase your message? Also, what is your company name? (Website optional)"

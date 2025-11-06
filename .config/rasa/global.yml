@@ -1,0 +1,8 @@
+metrics:
+  enabled: true
+  rasa_user_id: 60d2744eb21e46a5a47b2b8715be5ade
+  date: '2025-10-22 21:16:17.482609'
+traits:
+  enabled: true
+  rasa_user_id: 60d2744eb21e46a5a47b2b8715be5ade
+  date: 2025-10-22 21:16:17.482609

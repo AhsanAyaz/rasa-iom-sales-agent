@@ -1,0 +1,23 @@
+FROM --platform=linux/amd64 europe-west3-docker.pkg.dev/rasa-releases/rasa-pro/rasa-pro:3.14.1
+
+# Ensure we can write into the venv at /opt/venv during build
+USER root
+
+# Work in /app where compose mounts the project
+WORKDIR /app
+
+# Preinstall Python deps for action server so they are available at import time
+COPY requirements.txt /app/requirements.txt
+# Use the interpreter shipped with the base image venv
+RUN /opt/venv/bin/python -m pip install --no-cache-dir -r /app/requirements.txt
+
+# Copy app code into the image (actions, scripts, domain, etc.) for Cloud Run
+COPY . /app
+# Ensure entrypoint script is executable
+RUN chmod +x ./start-actions.sh
+
+# Default to shell for multi-command runs
+SHELL ["/bin/sh", "-lc"]
+
+ENTRYPOINT ["/bin/sh"]
+CMD ["-lc", "./start-actions.sh"]

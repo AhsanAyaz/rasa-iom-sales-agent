@@ -1,0 +1,1 @@
+Siraj Ul Haq is our Software Architect, specializing in Backend systems, React Native, and Flutter. He leads the technical design and architecture for complex projects, particularly in mobile and cross-platform development.
